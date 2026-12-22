@@ -814,6 +814,29 @@ body .saveKey[aria-pressed=true]{color:var(--accent);border-color:currentColor}
  h2,h3{break-after:avoid}
  .sources a[href^="http"]:after{content:" (" attr(href) ")";font-size:10pt}
 }
+
+/* Contact and feedback */
+#openFeedback{min-height:42px;min-width:32px;justify-content:center;gap:7px;flex:none}
+#openFeedback span{font:500 15px var(--body)}
+#feedback{max-height:90svh;overflow:auto;overscroll-behavior:contain}
+#feedback p{margin:16px 0;color:var(--dim);font:16px/1.45 var(--body);max-width:none}
+#feedback :focus-visible,#openFeedback:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:1490px){#openFeedback span{display:none}}
+@media(min-width:851px) and (max-width:1490px){body header .subtitle{display:none}.utilities{gap:10px}}
+@media(max-width:380px){body header .utilities{gap:1px}body header #browse{font-size:12px}body header #brand strong{font-size:16px;gap:4px}}
+#feedbackForm{display:grid;gap:9px;font:16px/1.4 var(--body)}
+#feedbackForm label{margin-top:12px;font-weight:600}
+#feedbackForm :is(select,textarea,input){width:100%;max-width:none;min-width:0;border:1px solid var(--line);border-radius:4px;padding:11px;background:var(--bg);color:var(--fg);font:inherit}
+#feedbackForm textarea{resize:vertical;min-height:112px}
+#feedbackForm textarea::placeholder{color:var(--dim)}
+#feedbackForm button[type=submit]{padding:13px;background:var(--accent);color:var(--bg);font-weight:600;border-radius:4px}
+#feedbackForm p{font-size:14px;margin:5px 0}
+#feedbackForm a{text-decoration:underline;text-underline-offset:3px}
+#feedbackForm span{color:var(--dim)}
+#feedbackSend:disabled{cursor:progress;opacity:.65}
+#feedbackStatus:empty{display:none}
+#feedbackStatus{font-size:15px;line-height:1.4}
+@media(max-width:540px){#feedback{padding:16px}#feedbackForm label{margin-top:6px}}
 body.cases{--bg:#f8f6ef;--fg:#192d30;--dim:#526565;--accent:#943f27;--line:#203d3d36;display:block;height:auto;min-height:100svh}
 .cases header{height:80px}
 body header nav{overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
@@ -4033,7 +4056,7 @@ function createResearch(){
   else options[Math.min(options.length-1,i+(e.key==='ArrowDown'?1:-1))].focus()
  }
  window.addEventListener('keydown',e=>{
-  if(e.isComposing||e.defaultPrevented||view==='universe')return
+  if($('#feedback').open||e.isComposing||e.defaultPrevented||view==='universe')return
   const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable
   if(((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')||(!typing&&e.key==='/'&&!e.altKey&&!e.ctrlKey&&!e.metaKey)){
    if(!opening&&!dialog.open&&!quick.open&&!meaning.open&&!brief.open){e.preventDefault();showSearch()}
@@ -9804,7 +9827,8 @@ document.body.innerHTML=`
 <nav aria-label="Sections">${labels.map((l,i)=>'<button title="'+purposes[i]+'" id="view-'+l.toLowerCase()+'">'+(l==='Cases'?'Case Law':l)+'</button>').join('')}</nav>
 <div class="utilities"><button id="browse">Jurisdictions ↓</button>
 <button id="openSearch" title="Search NOMOS (⌘K or Ctrl+K)" aria-label="Search NOMOS" aria-haspopup="dialog">${icon('M17 17l5 5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0')}<kbd>⌘K</kbd></button>
-<a id="openSaved" href="#saved" aria-label="Reading list" title="Reading list">${icon('M6 3h12v18l-6-4-6 4V3z')}<span id="savedCount"></span></a></div></header>
+<a id="openSaved" href="#saved" aria-label="Reading list" title="Reading list">${icon('M6 3h12v18l-6-4-6 4V3z')}<span id="savedCount"></span></a>
+<button id="openFeedback" aria-label="Contact and feedback" title="Contact, report a bug or suggest an idea" aria-haspopup="dialog" aria-controls="feedback">${icon('M4 3.5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9L5 22v-4.5H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2z M7 9h10 M7 12.5h6')}<span>Feedback</span></button></div></header>
 <footer><button id="play" aria-label="Play jurisdictions">▶</button><div class="sequence">Explore the world<div id="year"></div></div>
 <div class="track"><div id="ticks"></div><input type="range" min="0" max="${entries.length-1}" step="1" aria-label="Jurisdiction"><div id="dates"></div></div></footer>
 <main>
@@ -9847,8 +9871,61 @@ document.body.innerHTML=`
 </dialog>
 <dialog id="meaning" aria-labelledby="meaningName"><div><b id="meaningName"></b><button id="meaningClose" aria-label="Close definition">×</button></div>
  <p id="meaningBody"></p><div class="sources" id="meaningLinks"></div></dialog>
+<dialog id="feedback" aria-labelledby="feedbackTitle">
+ <div><b id="feedbackTitle">Contact NOMOS</b><button id="closeFeedback" aria-label="Close feedback">×</button></div>
+ <form id="feedbackForm" method="post">
+  <label for="feedbackKind">Topic</label>
+  <select id="feedbackKind" name="topic">
+   <option>General inquiry</option><option>Bug report</option><option>Idea or suggestion</option>
+  </select>
+  <label for="feedbackMessage">Message</label>
+  <textarea id="feedbackMessage" name="message" rows="5" dir="auto" maxlength="1500" required placeholder="What would you like to ask?"></textarea>
+  <label for="feedbackEmail">Email for a reply <span>(optional)</span></label>
+  <input type="email" id="feedbackEmail" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
+  <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+  <p>Sent through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a>. Please leave out confidential information.</p>
+  <button type="submit" id="feedbackSend">Send message</button>
+  <output id="feedbackStatus" role="status" aria-live="polite"></output>
+ </form>
+</dialog>
 <span hidden id="savedStatus"></span><span class="sr" id="savedMessage" role="status"></span>`
 const dialog=$('dialog'),range=$('[type=range]'),search=$('dialog input')
+const feedback=$('#feedback')
+$('#openFeedback').onclick=()=>feedback.showModal()
+$('#closeFeedback').onclick=()=>feedback.close()
+$('#feedbackKind').onchange=()=>{
+ $('#feedbackMessage').placeholder=['What would you like to ask?','Where did you encounter the bug? What happened, and what did you expect?','What would make NOMOS more useful to you?'][$('#feedbackKind').selectedIndex]
+}
+const feedbackForm=$('#feedbackForm'),feedbackStatus=$('#feedbackStatus')
+feedbackForm.oninput=()=>{if(!$('#feedbackSend').disabled)feedbackStatus.textContent=''}
+feedbackForm.onsubmit=async event=>{
+ event.preventDefault()
+ const send=$('#feedbackSend'),message=$('#feedbackMessage').value.trim()
+ if(send.disabled||feedbackForm.elements.botcheck.checked)return
+ if(!message){feedbackStatus.textContent='Please enter a message.';$('#feedbackMessage').focus();return}
+ const payload=new FormData(feedbackForm)
+ payload.set('message',message)
+ payload.set('access_key','a5557d30-ee3b-4e9a-8b7d-e0e25c4667cb')
+ payload.set('subject','NOMOS · '+$('#feedbackKind').value)
+ payload.set('from_name','NOMOS feedback')
+ if(!payload.get('email'))payload.delete('email')
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000)
+ const fields=[...feedbackForm.elements].filter(el=>el.tagName!=='OUTPUT')
+ fields.forEach(el=>el.disabled=true)
+ feedbackStatus.textContent='Sending…'
+ try{
+  const res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:payload,headers:{Accept:'application/json'},signal:controller.signal,referrerPolicy:'origin'})
+  if(!res.ok||!(await res.json()).success)throw Error('Submission rejected')
+  feedbackForm.reset()
+  $('#feedbackKind').onchange()
+  feedbackStatus.textContent='Thank you. Your message was sent.'
+ }catch{
+  feedbackStatus.textContent='Delivery could not be confirmed. Your message is still here. Please try again.'
+ }finally{
+  clearTimeout(timeout)
+  fields.forEach(el=>el.disabled=false)
+ }
+}
 const brief=$('#brief')
 $('#closeBrief').onclick=()=>brief.close()
 $('#summary').onclick=()=>{
@@ -9972,7 +10049,7 @@ $('#prev').onclick=()=>go(index-1);$('#next').onclick=()=>go(index+1)
 $('#plus').onclick=()=>earthView.zoom(.25);$('#minus').onclick=()=>earthView.zoom(-.25);$('#home').onclick=()=>{if(rotating)rotate(false);earthView.reset()}
 range.oninput=()=>go(+range.value)
 document.onkeydown=e=>{
- if(view!=='observatory'||dialog.open||brief.open||$('#quick').open||$('#meaning').open||['SELECT','INPUT'].includes(e.target.tagName))return
+ if(view!=='observatory'||$('#feedback').open||dialog.open||brief.open||$('#quick').open||$('#meaning').open||['SELECT','INPUT'].includes(e.target.tagName))return
  if(e.key==='ArrowLeft')go(index-1)
  if(e.key==='ArrowRight')go(index+1)
 }
