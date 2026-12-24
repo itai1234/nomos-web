@@ -1497,8 +1497,8 @@ body.universe #desk{min-height:0;max-width:none;padding:0;margin:0 -3vw}
  .uTools button{min-width:27px}
 }
 @media(max-height:550px){body.universe{grid-template-rows:52px minmax(0,1fr)}.universe header .utilities,.universe header #brand{display:none}.universe header nav{position:static;width:100%}.uTitle{display:none}.uPrompt{bottom:2%}.uRail{display:flex;top:2%;bottom:auto}}
-/* Intelligence: a dated register on sage paper. Marigold marks what is still ahead. */
-body.intelligence{--bg:#dfe8df;--fg:#10281f;--dim:#41584d;--accent:#0a5a41;--line:#10281f30;--ahead:#f4bd3f;color-scheme:light}
+/* Intelligence: a dated register on aubergine. Coral marks what is still ahead. */
+body.intelligence{--bg:#26112d;--fg:#f8eef5;--dim:#c9adc6;--accent:#f5a9cb;--line:#f8eef52e;--ahead:#ff8f66;--ink:#26112d;--field:#341a3d;--now:#472650;color-scheme:dark}
 .iw{font:400 17px/1.5 var(--body);padding-bottom:80px}
 .iw :focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .iw :is(h2,h3,h4,ol){margin:0;padding:0}
@@ -1525,19 +1525,19 @@ body.intelligence{--bg:#dfe8df;--fg:#10281f;--dim:#41584d;--accent:#0a5a41;--lin
 .iwCalendar td button{display:flex;flex-wrap:wrap;align-content:center;gap:4px;padding:4px 5px}
 .iwCalendar td i{width:9px;height:9px;background:var(--accent)}
 .iwCalendar td b{font:500 21px/1 var(--accent-face);color:var(--accent)}
-.iwCalendar td button:hover{background:#fff9}
+.iwCalendar td button:hover{background:#f5a9cb33}
 .iwCalendar tbody [aria-pressed=true]{background:var(--fg);color:var(--bg)}
 .iwCalendar tbody th [aria-pressed=true]{padding-left:8px}
 .iwCalendar [aria-pressed=true] i{background:var(--bg)}
 .iwCalendar [aria-pressed=true] b{color:var(--bg)}
-.iwCalendar .iwNow{background:#fff8}
+.iwCalendar .iwNow{background:var(--now)}
 .iwCalendar thead .iwNow{color:var(--fg)}
 .iwCalendar tbody .iwNow{border-right:2px solid var(--fg)}
-.iwCalendar .iwNext i{background:var(--ahead);outline:1px solid var(--fg)}
+.iwCalendar .iwNext i{background:var(--ahead);outline:0}
 
 .iwBar{display:grid;grid-template-columns:1.2fr 1.2fr 1fr 1fr auto;gap:18px;align-items:end;padding:22px 0 30px}
 .iwBar label{color:var(--dim);font-size:15px;min-width:0}
-.iwBar :is(select,input){display:block;width:100%;max-width:none;min-width:0;min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid #10281f80;border-radius:0;background:#f3f7f2;color:var(--fg);font:400 16px var(--body)}
+.iwBar :is(select,input){display:block;width:100%;max-width:none;min-width:0;min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid #c9adc699;border-radius:0;background:var(--field);color:var(--fg);font:400 16px var(--body)}
 .iwTotal{min-height:44px;display:flex;align-items:center;gap:16px;font:500 18px var(--accent-face);white-space:nowrap}
 .iwTotal button{padding:6px 0;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:4px}
 .iw .context{padding:22px 0;margin:0;border-top:1px solid var(--line)}
@@ -1553,7 +1553,7 @@ body.intelligence{--bg:#dfe8df;--fg:#10281f;--dim:#41584d;--accent:#0a5a41;--lin
 .iwText summary{width:fit-content;padding:4px 0}
 .iw .sources{margin-top:12px}
 
-.iwAhead{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 2vw;margin:0 -4vw;padding:28px 4vw 30px;background:var(--ahead);--accent:var(--fg);--dim:#3a3315;--line:#10281f45}
+.iwAhead{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 2vw;margin:0 -4vw;padding:28px 4vw 30px;background:var(--ahead);color:var(--ink);--fg:var(--ink);--accent:var(--ink);--dim:#48203f;--line:#26112d55}
 .iwAhead h3,.iwGroup h3{font:500 25px/1.15 var(--accent-face)}
 .iwAhead ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:26px 3vw}
 .iwAhead li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px}
