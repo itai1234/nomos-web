@@ -838,6 +838,28 @@ body .saveKey[aria-pressed=true]{color:var(--accent);border-color:currentColor}
 #feedbackStatus:empty{display:none}
 #feedbackStatus{font-size:15px;line-height:1.4}
 @media(max-width:540px){#feedback{padding:16px}#feedbackForm label{margin-top:6px}}
+body.enforcement{--bg:#f8f6ef;--fg:#192d30;--dim:#506364;--accent:#913d26;--line:#203d3d36;display:block;height:auto;min-height:100svh}
+.enforcement header{height:86px}
+body header nav{min-width:0}
+.ef{max-width:1160px;margin:4vh auto;font:16px/1.5 var(--body)}
+.ef h1,.ef h2{font:500 clamp(42px,5vw,78px)/1.08 var(--display);margin:10px 0;letter-spacing:-.025em}
+.ef h2{font-size:clamp(24px,2.3vw,34px);margin:5px 0}
+.ef small,.efTools,.efRow span{font:500 13px/1.6 var(--body);color:var(--dim);letter-spacing:.04em;text-transform:uppercase}
+.ef form,.efTools,.efRow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ef form{margin:32px 0 18px;gap:10px}
+.ef input,.ef select{border:1px solid var(--line);padding:12px;min-width:0;max-width:100%;border-radius:3px;background:#fff9;color:var(--fg)}
+.ef input{flex:1 1 280px;cursor:text}
+.ef button,.ef a,.efRow span{color:var(--accent)}
+.ef button:disabled{opacity:.5;cursor:default}
+.efTools span{margin-right:auto}
+.efTools button,.ef form button{padding:8px;font-weight:600}
+.ef .efRow{justify-content:space-between;padding:18px 0;border-top:1px solid var(--line);color:var(--fg)}
+.ef .efRow:hover h2,.ef a:hover,.ef button:hover{text-decoration:underline;text-underline-offset:4px}
+.ef :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ef article{margin:48px 0}
+.efNote{padding:22px 0;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+@media(max-width:850px){.enforcement header{height:115px}.ef .efRow{gap:4px}.ef select{flex:1 1 145px}.efTools{gap:6px}.ef small{font-size:11px}}
+.ef select{min-height:44px;appearance:none;background:#fff9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23192d30' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:32px}
 body.cases{--bg:#f8f6ef;--fg:#192d30;--dim:#526565;--accent:#943f27;--line:#203d3d36;display:block;height:auto;min-height:100svh}
 .cases header{height:80px}
 body header nav{overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
@@ -2077,7 +2099,7 @@ const rows = [
 {"id":"RAI-EU-NA-CPAI2XX-2021","place":"European Union","title":"European Union - AI Coordination Plan","full":"Coordinated Plan on Artificial Intelligence 2021 Review","area":"","type":"Policy","status":"Adopted","topics":["governance_oversight","international_alignment","market_surveillance"],"date":"2021-04-21","updated":"2026-10-30","doc":"https://digital-strategy.ec.europa.eu/en/library/coordinated-plan-artificial-intelligence-2021-review","body":"A plan that aligns AI investment and policy between the Commission and member states. The review was published on 21 April 2021."},
 {"id":"RAI-EU-NA-WPAIEXX-2020","place":"European Union","title":"European Union - AI Strategy and Trust","full":"White Paper on Artificial Intelligence: A European approach to excellence and trust","area":"","type":"Policy","status":"Adopted","topics":["governance_oversight","risk_management","conformity_assessment_registration"],"date":"2020-02-19","updated":"2026-09-20","doc":"https://commission.europa.eu/publications/white-paper-artificial-intelligence-european-approach-excellence-and-trust_en","body":"The February 2020 white paper that set out policy options for regulating AI in the EU, before the AI Act was proposed."},
 {"id":"RAI-GB-NA-BI42880-2026","place":"United Kingdom","title":"UK Superintelligence Ban Bill","full":"Artificial Superintelligence Bill","area":"","type":"Bill","status":"Proposed","topics":["risk_management","safety_testing_evaluation","governance_oversight"],"date":"","updated":"2026-10-08","doc":"https://bills.parliament.uk/bills/4288","body":"A private member’s bill to prohibit the development, deployment and operation of artificial superintelligence. Its second reading in the Commons is listed for 5 February 2027."},
-{"id":"RAI-GB-NA-CONSENT-2026","place":"United Kingdom","title":"UK AI Consent and Misuse Bill","full":"Artificial Intelligence (Consent and Misuse) Bill","area":"","type":"Bill","status":"Proposed","topics":["data_protection_privacy","liability_redress","enforcement_penalties"],"date":"","updated":"2026-10-30","doc":"https://bills.parliament.uk/bills/4310","body":"A private member’s bill to require consent before AI is used to generate a person’s likeness, with civil remedies. Its second reading in the Commons is listed for 29 January 2027."},
+{"id":"RAI-GB-NA-CONSENT-2026","place":"United Kingdom","title":"UK AI Consent and Misuse Bill","full":"Artificial Intelligence (Consent and Misuse) Bill","area":"","type":"Bill","status":"Under Review","topics":["data_protection_privacy","liability_redress","enforcement_penalties"],"date":"","updated":"2026-12-26","doc":"https://bills.parliament.uk/bills/4310","body":"A private member’s bill to require consent before AI is used to generate a person’s likeness, with civil remedies, criminal offences and duties for AI providers. Regulations.AI moved it from Proposed to Under Review on 26 December 2026. Its second reading in the Commons is listed for 29 January 2027; it is not law in force."},
 {"id":"RAI-GB-NA-CONSUME-2026","place":"United Kingdom","title":"UK AI Agent Consumer Protection Guidance","full":"Complying with consumer law when using AI agents","area":"","type":"Guideline","status":"Adopted","topics":["transparency_disclosure","risk_management","enforcement_penalties"],"date":"2026-03-09","updated":"2026-10-30","doc":"https://www.gov.uk/government/publications/complying-with-consumer-law-when-using-ai-agents","body":"Competition and Markets Authority guidance on how consumer law applies to businesses that use AI agents. Businesses stay responsible for what their agents do."},
 {"id":"RAI-GB-NA-EVIDENC-2026","place":"United Kingdom","title":"UK AI Data Regulation Call for Evidence","full":"Data regulation in the age of AI and other data-intensive technologies","area":"","type":"Policy","status":"Draft","topics":["data_protection_privacy","governance_oversight"],"date":"","updated":"2026-09-08","doc":"https://www.gov.uk/government/calls-for-evidence/data-regulation-in-the-age-of-ai-and-other-data-intensive-technologies","body":"A government call for evidence on data regulation and AI. It opened on 15 July 2026 and closed on 9 September 2026."},
 {"id":"RAI-GB-NA-SECURIT-2025","place":"United Kingdom","title":"UK AI Cyber Security Code","full":"Code of Practice for the Cyber Security of AI","area":"","type":"Guideline","status":"Adopted","topics":["cybersecurity_model_security","risk_management","safety_testing_evaluation"],"date":"","updated":"2026-11-21","doc":"https://www.gov.uk/government/publications/ai-cyber-security-code-of-practice","body":"A voluntary code with 13 security principles that run across the AI life cycle. It was published on 31 January 2025."},
@@ -2509,7 +2531,7 @@ const rows = [
 {"id":"RAI-US-NA-COPIFXX-2025","place":"United States (Federal)","title":"United States - Media Integrity Protection (S. 1396)","full":"To require transparency with respect to content and content provenance information, to protect artistic content, and for other purposes.","area":"","type":"Bill","status":"Proposed","topics":["governance_oversight","transparency_disclosure","enforcement_penalties"],"date":"","updated":"2026-09-20","doc":"https://www.govinfo.gov/content/pkg/BILLS-119s1396is/html/BILLS-119s1396is.htm","body":"The COPIED Act, S. 1396, would support standards for content provenance, watermarking and detection of synthetic media, and protect artistic content. It was introduced on 9 April 2025."},
 {"id":"RAI-US-NA-S136700-2025","place":"United States (Federal)","title":"Federal AI Voice and Likeness Protection","full":"To protect intellectual property rights in the voice and visual likeness of individuals, and for other purposes.","area":"","type":"Bill","status":"Proposed","topics":["transparency_disclosure","enforcement_penalties"],"date":"","updated":"2026-06-12","doc":"https://www.govinfo.gov/content/pkg/BILLS-119s1367is/html/BILLS-119s1367is.htm","body":"The NO FAKES Act of 2025, S. 1367, would give individuals a federal right over digital replicas of their voice and likeness. It was introduced on 9 April 2025."},
 {"id":"RAI-US-NA-HR23800-2025","place":"United States (Federal)","title":"US AI Drug Prescription Bill","full":"To amend the Federal Food, Drug, and Cosmetic Act to clarify that artificial intelligence and machine learning technologies can qualify as a practitioner eligible to prescribe drugs if authorized by the State involved and approved, cleared, or authorized by the Food and Drug Administration, and for other purposes.","area":"","type":"Bill","status":"Proposed","topics":["governance_oversight","risk_management"],"date":"","updated":"2026-02-12","doc":"https://www.govinfo.gov/content/pkg/BILLS-119hr238ih/html/BILLS-119hr238ih.htm","body":"The Healthy Technology Act of 2025, H.R. 238, would let AI systems qualify as practitioners who prescribe drugs, subject to state authorisation and FDA clearance."},
-{"id":"RAI-US-NA-CREAEXX-2025","place":"United States (Federal)","title":"United States - AI Research Resource (H.R. 2385)","full":"To establish the National Artificial Intelligence Research Resource, and for other purposes.","area":"","type":"Bill","status":"Proposed","topics":["governance_oversight","cybersecurity_model_security","accountability_documentation"],"date":"","updated":"2026-09-20","doc":"https://www.govinfo.gov/content/pkg/BILLS-119hr2385ih/html/BILLS-119hr2385ih.htm","body":"The CREATE AI Act of 2025, H.R. 2385, would put the National AI Research Resource on a statutory footing. It was introduced on 26 March 2025."},
+{"id":"RAI-US-NA-CREAEXX-2025","place":"United States (Federal)","title":"United States - AI Research Resource (H.R. 2385)","full":"To establish the National Artificial Intelligence Research Resource, and for other purposes.","area":"","type":"Bill","status":"Under Review","topics":["governance_oversight","cybersecurity_model_security","accountability_documentation"],"date":"","updated":"2026-12-26","doc":"https://www.congress.gov/bill/119th-congress/house-bill/2385/text","body":"The CREATE AI Act of 2025, H.R. 2385, would put the National Artificial Intelligence Research Resource on a statutory footing and provide AI tools, datasets and testbeds to US researchers and educators. Regulations.AI moved it from Proposed to Under Review on 26 December 2026; it has not been enacted."},
 {"id":"RAI-US-NA-GENERAT-2024","place":"United States (Federal)","title":"NIST Generative AI Risk Profile","full":"Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile","area":"","type":"Guideline","status":"Adopted","topics":["risk_management","governance_oversight","data_protection_privacy"],"date":"2024-07-26","updated":"2026-09-09","doc":"https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf","body":"NIST AI 600-1 is a voluntary companion to the AI Risk Management Framework that addresses risks specific to generative AI."},
 {"id":"RAI-US-NA-FDAAIML-2024","place":"United States (Federal)","title":"FDA AI/ML Drug Development Guidance","full":"Considerations for the Use of Artificial Intelligence To Support Regulatory Decision-Making for Drug and Biological Products","area":"","type":"Guideline","status":"Draft","topics":["risk_management","safety_testing_evaluation"],"date":"","updated":"2026-09-13","doc":"https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-use-artificial-intelligence-support-regulatory-decision-making-drug-and-biological","body":"Draft, non-binding FDA guidance for sponsors who use AI to produce data for regulatory decisions on drugs. It focuses on the credibility of the model for its intended use."},
 {"id":"RAI-US-NA-OMMAGXX-2024","place":"United States (Federal)","title":"United States - AI Governance and Risk Management (M-24-10)","full":"Advancing Governance, Innovation, and Risk Management for Agency Use of Artificial Intelligence","area":"","type":"Policy","status":"Superseded","topics":["governance_oversight","risk_management"],"date":"2024-03-28","updated":"2026-09-20","doc":"https://www.whitehouse.gov/wp-content/uploads/2024/03/M-24-10-Advancing-Governance-Innovation-and-Risk-Management-for-Agency-Use-of-Artificial-Intelligence.pdf","body":"OMB Memorandum M-24-10 was the first government-wide policy on agency use of AI under Executive Order 14110. M-25-21 replaced it in April 2025."},
@@ -2761,7 +2783,10 @@ const rows = [
 {"id":"RAI-EU-NA-INDUSTR-2026","place":"European Union","title":"EU Industrial AI Blueprint","full":"Europe’s industrial AI opportunity – A human-centric blueprint","area":"","type":"Policy","status":"Adopted","topics":["governance_oversight","fundamental_rights","international_alignment"],"date":"","updated":"2026-12-19","doc":"https://commission.europa.eu/topics/artificial-intelligence/industrial-ai-blueprint_en","body":"This non-binding blueprint proposes ten initiatives to advance human-centric industrial AI in Europe through 2030. It offers policy recommendations rather than legal obligations or binding commitments by the European Commission."},
 {"id":"RAI-CN-NA-GENERAT-2025","place":"China","title":"China Generative AI Service Security Standard","full":"网络安全技术 生成式人工智能服务安全基本要求","area":"","type":"Standard","status":"Adopted","topics":["cybersecurity_model_security","safety_testing_evaluation","risk_management"],"date":"","updated":"2026-12-19","doc":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=F67D3F376E0A0A0FF5317FB36B32A30A","body":"China’s technical standard sets basic cybersecurity, model-security, safety-evaluation and risk-management requirements for generative AI services. Technical conformity to the standard is distinct from regulatory approval and compliance with binding legislation."},
 {"id":"RAI-US-OR-EX26260-2026","place":"United States (States)","title":"Oregon Responsible AI Procurement Order","full":"Establishing Responsible Artificial Intelligence Procurement Standards for State Government","area":"Oregon","type":"Decree","status":"In Force","topics":["governance_oversight","safety_testing_evaluation","risk_management"],"date":"2026-09-23","updated":"2026-10-20","doc":"https://www.oregon.gov/gov/eo/eo%2026-26.pdf","body":"Oregon Executive Order 26-26 directs state procurement toward independently safety-reviewed frontier AI models. It required the State Chief Information Officer to submit implementation standards within 90 days, subject to gubernatorial approval, and calls for periodic reassessment as model capabilities change."},
-{"id":"RAI-AE-NA-RE10000-2024","place":"United Arab Emirates","title":"DIFC AI Personal Data Regulation","full":"Regulation 10. Personal Data Processed Through Systems","area":"Dubai International Financial Centre","type":"Regulation","status":"In Force (Amended)","topics":["data_protection_privacy","transparency_disclosure","risk_management"],"date":"2023-09-01","updated":"2026-12-23","doc":"https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf","body":"DIFC Regulation 10 governs autonomous and semi-autonomous systems that process personal data in Dubai's financial centre. Regulations.AI records an amended version in force from 22 December 2026, with duties concerning notice, records, safety, fairness and transparency."}
+{"id":"RAI-AE-NA-RE10000-2024","place":"United Arab Emirates","title":"DIFC AI Personal Data Regulation","full":"Regulation 10. Personal Data Processed Through Systems","area":"Dubai International Financial Centre","type":"Regulation","status":"In Force (Amended)","topics":["data_protection_privacy","transparency_disclosure","risk_management"],"date":"2023-09-01","updated":"2026-12-23","doc":"https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf","body":"DIFC Regulation 10 governs autonomous and semi-autonomous systems that process personal data in Dubai's financial centre. Regulations.AI records an amended version in force from 22 December 2026, with duties concerning notice, records, safety, fairness and transparency."},
+{"id":"RAI-MX-NA-PDDQRXX-2025","place":"Mexico","title":"Mexico - Protect Dubbing Actors (2025)","full":"Bill to protect dubbing actors from AI use","area":"","type":"Bill","status":"Under Review","topics":["governance_oversight","transparency_disclosure","enforcement_penalties"],"date":"","updated":"2026-12-24","doc":"https://gaceta.diputados.gob.mx/Gaceta/66/2025/abr/20250424-II-4.html","body":"This legislative initiative would amend Mexico's federal cinematography, copyright and labour laws to restrict the cloning, emulation or substitution of dubbing actors' voices with AI without prior written consent. Regulations.AI moved the bill from Proposed to Under Review on 24 December 2026; it is not law in force."},
+{"id":"RAI-IL-NA-PRIVACY-2025","place":"Israel","title":"Israel AI Privacy Enhancing Technologies Guide","full":"Guide on Implementing Privacy-Enhancing Technologies in Artificial Intelligence Systems","area":"","type":"Guideline","status":"Adopted","topics":["data_protection_privacy","risk_management","governance_oversight"],"date":"","updated":"2026-12-26","doc":"https://www.gov.il/en/pages/pets_ai","body":"A non-binding guide from Israel's Privacy Protection Authority on assessing and using privacy-enhancing technologies throughout the AI lifecycle. Regulations.AI added the record on 26 December 2026; the tracker addition is not a new legal event."},
+{"id":"RAI-AE-NA-DIGITAL-2025","place":"United Arab Emirates","title":"Abu Dhabi Government Digital Strategy","full":"Abu Dhabi Government Digital Strategy 2025-2027","area":"Abu Dhabi","type":"Policy","status":"Adopted","topics":["governance_oversight","cybersecurity_model_security","fundamental_rights"],"date":"","updated":"2026-12-26","doc":"https://regulations.ai/regulations/RAI-AE-NA-DIGITAL-2025","body":"A non-binding policy that commits AED 13 billion toward an AI-native Abu Dhabi government by 2027 through sovereign cloud, digitisation, automation, AI-enabled services and cybersecurity. Regulations.AI added the record on 26 December 2026; the tracker addition is not a new legal event."}
 ]
 const news = [
 ["RAI-KE-NA-KENYA20-2026", "2026-10-16", "Legislation", "A Kenyan Senate committee’s rejection of the AI bill was reported.", "The committee found the penalties too harsh. The date is that of the press report."],
@@ -2837,6 +2862,11 @@ const actions = [
 ["2026-08-27","FTC finalizes advertising settlements","Three companies agreed to pay a combined $930,000 over claims about AI listening to conversations for ad targeting.","The orders address how companies substantiate claims about their AI capabilities.","https://regulations.ai/enforcement/enf-us-coxmediagroupmin-20260827","United States (Federal)"]
 ]
 const changes = [
+["RAI-IL-NA-PRIVACY-2025","2026-12-26","Tracker update","Regulations.AI added this adopted, non-binding privacy-enhancing technologies guide. Its addition to the tracker is not a new legal event."],
+["RAI-AE-NA-DIGITAL-2025","2026-12-26","Tracker update","Regulations.AI added this adopted, non-binding Abu Dhabi digital strategy. Its addition to the tracker is not a new legal event."],
+["RAI-US-NA-CREAEXX-2025","2026-12-26","Tracker update","Regulations.AI changed the CREATE AI Act's listed status from “Proposed” to “Under Review”. The bill has not been enacted."],
+["RAI-GB-NA-CONSENT-2026","2026-12-26","Tracker update","Regulations.AI changed the AI Consent and Misuse Bill's listed status from “Proposed” to “Under Review”. The bill has not been enacted."],
+["RAI-MX-NA-PDDQRXX-2025","2026-12-24","Tracker update","Regulations.AI changed the bill's listed status from “Proposed” to “Under Review”. This reflects legislative consideration; the proposal has not been enacted."],
 ["RAI-AE-NA-RE10000-2024","2026-12-23","Tracker update","Regulations.AI added the record's key effective date and identified the amended version that took effect on 22 December 2026."],
 ["RAI-EU-NA-INDUSTR-2026","2026-12-19","Tracker update","Regulations.AI added the EU Industrial AI Blueprint. The blueprint is an adopted, non-binding policy document rather than legislation."],
 ["RAI-CN-NA-GENERAT-2025","2026-12-19","Tracker update","Regulations.AI added this adopted technical standard. Adding it to the tracker is not a new legal event."],
@@ -2912,6 +2942,7 @@ const changes = [
 ["RAI-AE-NA-AAGSUXX-2023","2026-12-01","Tracker update","Regulations.AI changed the listed status from “In Force” to “Adopted”."],
 ["RAI-AE-NA-AEPGUXX-2022","2026-12-01","Tracker update","Regulations.AI changed the listed status from “In Force” to “Adopted”."]
 ]
+
 
 
 
@@ -5063,6 +5094,233 @@ function createExplorer(){
   }
  }
  return {render,links,termLink,countryLink,recordsFor,searchRecords,state,url,exportComparison,graph,visibleGraph,fields,gap}
+}
+
+// Adapted from Mike Henken, EU AI Act enforcement actions v1.0.0 (CC BY 4.0). See README.md.
+const enforcementRows = [
+  {
+    "id": "it-garante-national-ai-bill-2024",
+    "date": "2024-08-02",
+    "authority": "Garante · Italy",
+    "type": "Opinion",
+    "title": "Italy’s national AI bill",
+    "summary": "The Garante recommended safeguards for minors, health data and workplace uses in its review of the draft national law.",
+    "articles": [
+      "5",
+      "22",
+      "74(8)"
+    ],
+    "reference": "Parere registro n. 477 (2 August 2024)",
+    "source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10043532",
+    "credit": "https://mikehenken.com/datasets/eu-ai-act-enforcement/it-garante-national-ai-bill-2024/"
+  },
+  {
+    "id": "it-garante-menarini-cellfind-2025",
+    "date": "2025-05-21",
+    "authority": "Garante · Italy",
+    "type": "GDPR fine",
+    "title": "Menarini · CellFind",
+    "summary": "A €21,000 GDPR fine concerned information and retention practices for patient images used in cancer research. The decision mentions the AI Act in its discussion of training data.",
+    "articles": [],
+    "reference": "Provvedimento registro n. 287 (21 May 2025)",
+    "source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10149917",
+    "credit": "https://mikehenken.com/datasets/eu-ai-act-enforcement/it-garante-menarini-cellfind-2025/"
+  },
+  {
+    "id": "it-garante-mim-school-ai-2025",
+    "date": "2025-08-04",
+    "authority": "Garante · Italy",
+    "type": "Opinion",
+    "title": "AI in Italian schools",
+    "summary": "The Garante examined a national education platform and safeguards for students, including the prohibition on emotion inference in schools.",
+    "articles": [
+      "5",
+      "6",
+      "2(7)",
+      "13"
+    ],
+    "reference": "Parere registro n. 454 (4 August 2025)",
+    "source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10162698",
+    "credit": "https://mikehenken.com/datasets/eu-ai-act-enforcement/it-garante-mim-school-ai-2025/"
+  },
+  {
+    "id": "it-garante-clothoff-2025",
+    "date": "2025-10-01",
+    "authority": "Garante · Italy",
+    "type": "GDPR restriction",
+    "title": "ClothOff · Synthetic images",
+    "summary": "The Garante temporarily restricted processing of Italian users’ data. Its discussion of deepfake labelling refers to AI Act recitals 133–134. Article 50 is a related provision.",
+    "articles": [
+      "50"
+    ],
+    "reference": "Provvedimento registro n. 574 (1 October 2025)",
+    "source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10174164",
+    "credit": "https://mikehenken.com/datasets/eu-ai-act-enforcement/it-garante-clothoff-2025/"
+  },
+  {
+    "id": "it-garante-myndoor-2026",
+    "date": "2026-05-14",
+    "authority": "Garante · Italy",
+    "type": "GDPR warning",
+    "title": "Myndoor · Workplace emotions",
+    "summary": "The Garante warned about inferring stress from workplace messages. It considered whether managers could identify individual employees even from group reports.",
+    "articles": [
+      "5(1)(f)",
+      "13"
+    ],
+    "reference": "Provvedimento registro n. 342 (14 May 2026)",
+    "source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10255494",
+    "credit": "https://mikehenken.com/datasets/eu-ai-act-enforcement/it-garante-myndoor-2026/"
+  },
+  {
+    "id": "it-garante-ai-act-police-decree-2026",
+    "date": "2026-07-14",
+    "authority": "Garante · Italy",
+    "type": "Opinion",
+    "title": "Police use of AI",
+    "summary": "The Garante sought stronger human oversight, limits on scraping and participation in regulatory sandboxes in its review of the draft decree.",
+    "articles": [
+      "5",
+      "74(8)",
+      "57(10)"
+    ],
+    "reference": "Parere registro n. 531 (14 July 2026)",
+    "source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10275606",
+    "credit": "https://mikehenken.com/datasets/eu-ai-act-enforcement/it-garante-ai-act-police-decree-2026/"
+  },
+  {
+    "id": "it-garante-ai-act-training-decree-2026",
+    "date": "2026-07-14",
+    "authority": "Garante · Italy",
+    "type": "Opinion",
+    "title": "Training and conformity assessment",
+    "summary": "The Garante examined the role of notified bodies, oversight of regulatory sandboxes and safeguards for automated evaluations in education.",
+    "articles": [
+      "43",
+      "57(10)",
+      "74(8)"
+    ],
+    "reference": "Parere registro n. 532 (14 July 2026)",
+    "source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10275626",
+    "credit": "https://mikehenken.com/datasets/eu-ai-act-enforcement/it-garante-ai-act-training-decree-2026/"
+  },
+  {
+    "id": "definition",
+    "date": "2025-02-06",
+    "authority": "European Commission",
+    "type": "Guidance",
+    "title": "What qualifies as an AI system?",
+    "summary": "The Commission explains how to distinguish AI systems from conventional software, including the role of inference and autonomy.",
+    "articles": [
+      "3(1)"
+    ],
+    "reference": "Commission guidelines",
+    "source": "https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-ai-system-definition-facilitate-first-ai-acts-rules-application",
+    "credit": "NOMOS editorial summary"
+  },
+  {
+    "id": "prohibitions",
+    "date": "2025-02-04",
+    "authority": "European Commission",
+    "type": "Guidance",
+    "title": "Prohibited AI practices",
+    "summary": "Examples cover manipulation, social scoring, emotion recognition, biometric identification and the collection of facial images.",
+    "articles": [
+      "5"
+    ],
+    "reference": "Commission guidelines",
+    "source": "https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act",
+    "credit": "NOMOS editorial summary"
+  },
+  {
+    "id": "gpai",
+    "date": "2025-07-18",
+    "authority": "European Commission",
+    "type": "Guidance",
+    "title": "General-purpose AI models",
+    "summary": "The Commission explains when a model qualifies as general-purpose AI, who counts as a provider and when systemic risk obligations apply.",
+    "articles": [
+      "51",
+      "53",
+      "55"
+    ],
+    "reference": "Commission guidelines",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/guidelines-gpai-providers",
+    "credit": "NOMOS editorial summary"
+  }
+];
+
+let enforcementFilters={}
+function renderEnforcement(id) {
+ const tab=$('#view-enforcement')
+ const nav=tab.parentElement
+ if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=tab.offsetLeft-nav.offsetLeft-(nav.clientWidth-tab.offsetWidth)/2
+ const rows = [...enforcementRows].sort((a,b)=>b.date.localeCompare(a.date))
+ const doc = rows.find(r=>r.id===id)
+ const dataset = 'https://mikehenken.com/datasets/eu-ai-act-enforcement/'
+ const license = 'https://creativecommons.org/licenses/by/4.0/'
+ const cite = 'Mike Henken, EU AI Act enforcement actions v1.0.0 (2026-12-07), '+dataset+' CC BY 4.0 '+license+' · NOMOS adapted titles, summaries, dates, classifications and article links.'
+ const link = (url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`
+ const number = a=>a.split('(')[0]
+ const meta = r=>`<small>${fmt(r.date)} · ${esc(r.authority)} · ${esc(r.type)}</small>`
+ const attribution = `<div class="efNote">Italian records adapted from ${link(dataset,'Mike Henken, EU AI Act enforcement actions v1.0.0')} · 7 Dec 2026 · ${link(license,'CC BY 4.0')}. NOMOS edited titles, summaries, dates, classifications and article links. Commission guidance indexed separately. Article tags include related provisions. Dates refer to decisions or publication.</div>`
+ panel.innerHTML='<div class="ef"></div>'
+ const root=panel.firstElementChild
+ if(doc){
+  document.title=doc.title+' · NOMOS'
+  root.innerHTML=`<a href="#enforcement">← All records</a><article>${meta(doc)}<h1>${esc(doc.title)}</h1>
+  <p class="standfirst">${esc(doc.summary)}</p>
+  <p>${esc(doc.reference)} · ${link(doc.source,'Read official document')}</p>
+  ${doc.articles.length?'<h2>Related AI Act provisions</h2>'+doc.articles.map(a=>link('https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-'+number(a),'Article '+a)).join(' &nbsp; '):'<p>General reference to the AI Act. No specific article indexed.</p>'}
+  ${doc.credit.startsWith('https:')?'<p>'+link(doc.credit,'Dataset entry')+'</p>':''}</article>${attribution}`
+  return
+ }
+ const unique=list=>[...new Set(list)].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))
+ const select=(key,title,values)=>`<select aria-label="${title}" id="ef-${key}"><option value="">${title}</option>${unique(values).map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}</select>`
+ root.innerHTML=`<small>European Union &nbsp; / &nbsp; Regulation 2024/1689</small>
+ <h1>AI Act in practice</h1>
+ <p>Search Italian regulatory decisions, opinions and European Commission guidance. All enforcement measures in this collection rely on the GDPR. None is a direct AI Act penalty.</p>
+ ${id?'<p>Record unavailable. Showing the full collection.</p>':''}
+ <form role="search"><input type="search" aria-label="Search records" placeholder="Search by company, topic or document…">
+ ${select('article','All articles',rows.flatMap(r=>r.articles.map(a=>'Art. '+number(a))))}
+ ${select('type','All types',rows.map(r=>r.type))}
+ ${select('authority','All authorities',rows.map(r=>r.authority))}
+ <button type="reset">Reset</button></form>
+ <div class="efTools"><span role="status"></span><button data-format="csv">↓ CSV</button><button data-format="json">↓ JSON</button></div>
+ <div class="efList"></div>${attribution}`
+ const form=root.querySelector('form')
+ const controls=[...form.querySelectorAll('input,select')]
+ controls.forEach(el=>el.value=enforcementFilters[el.id]||'')
+ const buttons=root.querySelectorAll('[data-format]')
+ let matches=[]
+ function update(){
+  enforcementFilters=Object.fromEntries(controls.map(el=>[el.id,el.value]))
+  const q=form.querySelector('input').value.trim().toLowerCase()
+  const article=$('#ef-article').value
+  matches=rows.filter(r=>(!article||r.articles.some(a=>'Art. '+number(a)===article))&&
+   ['type','authority'].every(k=>!$('#ef-'+k).value||$('#ef-'+k).value===r[k])&&
+   [r.title,r.type,r.date,r.authority,r.summary,r.reference,...r.articles.map(a=>'Article '+a)].join(' ').toLowerCase().includes(q))
+  root.querySelector('[role=status]').textContent=matches.length+' of '+rows.length+' records'
+  buttons.forEach(b=>b.disabled=!matches.length)
+  root.querySelector('.efList').innerHTML=matches.map(r=>`<a class="efRow" href="#enforcement/${r.id}"><div>${meta(r)}<h2>${esc(r.title)}</h2></div><span>${r.articles.length?'Art. '+r.articles.join(' · '):'General reference'} &nbsp; →</span></a>`).join('')||'<p>No matching records. Reset the filters or try a different search.</p>'
+ }
+ form.oninput=update
+ form.onchange=update
+ form.onsubmit=e=>e.preventDefault()
+ form.onreset=e=>{e.preventDefault();controls.forEach(el=>el.value='');update()}
+ buttons.forEach(b=>b.onclick=()=>{
+  const format=b.dataset.format
+  const records=matches.map(r=>({...r,attribution:r.credit.startsWith('https:')?cite:r.credit}))
+  const keys=Object.keys(records[0])
+  const cell=v=>'"'+String(Array.isArray(v)?v.join('; '):v).replaceAll('"','""')+'"'
+  const data=format==='csv'?[keys.join(','),...records.map(r=>keys.map(k=>cell(r[k])).join(','))].join('\r\n'):JSON.stringify(records,null,2)
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([data],{type:format==='csv'?'text/csv;charset=utf-8':'application/json'}))
+  a.download='nomos-enforcement.'+format
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ })
+ update()
 }
 
 // Generated by cases/build.cjs
@@ -10587,7 +10845,7 @@ function universeResearch(api){
  return {metrics,encode,privateEdges,has:id=>current.ids.includes(id)}
 }
 
-const snapshot='2026-12-23'
+const snapshot='2026-12-27'
 const fmt=v=>new Date(v).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'})
 const initial=document.body.className
 const entries=regulations, pins=Object.fromEntries(entries.map(e=>[e.place,e.point]))
@@ -10595,8 +10853,8 @@ const paper=false,intel=false,regMode=true
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)')
 let opening=initial==='observatory'&&!location.hash&&!motionPreference.matches&&!!document.body.animate
 let index=0,timer,rotating=false,view=initial
-const $=s=>document.querySelector(s), labels=['Observatory','Intelligence','Archive','Articles','Concepts','Cases','Universe']
-const purposes=['Explore the world','Track changes','Research the law','Read guides and country profiles','Concept Explorer','Explore judicial decisions','Explore the legal network']
+const $=s=>document.querySelector(s), labels=['Observatory','Intelligence','Archive','Articles','Concepts','Cases','Enforcement','Universe']
+const purposes=['Explore the world','Track changes','Research the law','Read guides and country profiles','Concept Explorer','Explore judicial decisions','Find AI Act decisions, opinions and guidance','Explore the legal network']
 const icon=path=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`
 document.body.innerHTML=`
 <div id="overture" hidden>
@@ -11120,7 +11378,7 @@ function readRoute(){
  let value=''
  try{value=currentPlace(decodeURIComponent(arg))}catch{}
  if(value==='profile-united-states')value=slugFor(currentPlace('United States'))
- if(!extra&&key!=='cases'&&!(key==='intelligence'&&feed.some(r=>r.place===value))&&key!=='concepts'&&key!=='articles'&&!library.some(r=>r.place===value))value=''
+ if(!extra&&key!=='cases'&&key!=='enforcement'&&!(key==='intelligence'&&feed.some(r=>r.place===value))&&key!=='concepts'&&key!=='articles'&&!library.some(r=>r.place===value))value=''
  if(key==='archive'&&anchor&&!anchor.includes('=')){
   let topic=''
   try{topic=decodeURIComponent(anchor)}catch{}
@@ -11156,6 +11414,7 @@ function navigate(name,place='',fromHash=false,anchor=''){
  }
  $('#openSaved').classList.toggle('current',inner==='saved')
  if(name!=='concepts'||!panel.querySelector?.('.cx'))window.scrollTo(0,0)
+ if(inner==='enforcement')return renderEnforcement(place)
  if(inner==='cases')return judgments.render(place)
  if(inner==='concepts')return explorer.render(place,anchor)
  if(name==='universe'){panel.innerHTML='';universeView=mountUniverse(panel,location.hash.split('/')[1]||'');return}
@@ -11275,5 +11534,6 @@ if(opening){
  }else introduce()
 }
 document.fonts?.ready.then(()=>nativeView.redraw())
+
 
 </script></body></html>
